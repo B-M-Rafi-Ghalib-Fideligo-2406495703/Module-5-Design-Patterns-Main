@@ -2,8 +2,6 @@ use rocket::serde::{Serialize, Deserialize};
 
 use bambangshop::APP_CONFIG;
 
-use crate::service::notification::NotificationService;
-
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(crate = "rocket::serde")]
 pub struct Product {
