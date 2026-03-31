@@ -86,4 +86,10 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-2
 
+1. Pemisahan "Service" dan "Repository" dari "Model" dilakukan untuk menerapkan prinsip *Single Responsibility Principle* (SRP) dan *Separation of Concerns*. Jika digabung, Model akan menjadi terlalu kompleks karena menangani banyak hal sekaligus: merepresentasikan data, cara menyimpan/mengambil data dari database, serta business logic. Dengan memisahkannya, Model fokus sebagai wadah data (Data Transfer Object), Repository khusus untuk interaksi dengan database atau storage, dan Service khusus untuk menangani business logic dari aplikasi. Hal ini membuat *codebase* jauh lebih terstruktur, mudah dikelola, dan *testable*.
+
+2. Jika kita hanya menggunakan Model, maka seluruh fungsionalitas aplikasi akan menumpuk dalam satu tempat (sering disebut masalah *fat/bloated model*). Misalnya, saat interaksi antara `Program` dan `Subscriber` untuk mengirimkan `Notification`, masing-masing model akan saling memanggil *query database* atau memicu proses bisnis internal model lain secara langsung. Hal ini menyebabkan *high coupling* (sangat bergantung satu sama lain), sehingga jika ada satu tahapan kecil pada logic bisnis notifikasi yang berubah, kita berisiko harus menyentuh banyak bagian dari kode struktur Model `Program` maupun `Subscriber`. Kodenya akan berpotensi menjadi "spaghetti" dan rentan *bugs*.
+
+3. Ya, saya telah menggunakannya. Postman sangat membantu agar kita dapat mensimulasikan aksi *client* dalam menguji endpoint REST API secara langsung (mengirim HTTP Request GET/POST/PUT/DELETE) tanpa harus repot mendevelop aplikasi *frontend* terlebih dahulu. Fitur Postman yang terasa sangat berguna untuk *Group Project* nantinya adalah **Postman Collections** (untuk mengelompokkan dokumentasi API kita agar bisa di-share ke tim), **Environments** (untuk memisahkan *base url* saat testing di local vs deployment staging), dan **Automated Testing Scripts** yang bisa dieksekusi setiap ada *request*.
+
 #### Reflection Publisher-3
