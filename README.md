@@ -78,6 +78,12 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-1
 
+1. Dalam Observer pattern dari buku Head First Design Pattern, Subscriber didefinisikan sebagai interface. Namun, dalam kasus BambangShop ini, menurut saya kita bisa saja hanya menggunakan satu Model struct saja tanpa perlu trait/interface. Alasannya karena di BambangShop ini hanya ada satu jenis Subscriber yang perilakunya seragam, yaitu menerima notifikasi melalui HTTP request ke URL-nya. Kalau misalnya nanti ada beberapa tipe Subscriber yang punya cara berbeda dalam menerima notifikasi (misal ada yang lewat email, ada yang lewat webhook, dsb.), baru kita perlu mendefinisikan trait agar setiap tipe bisa mengimplementasikan behaviour-nya sendiri. Tapi untuk sekarang, single Model struct sudah cukup.
+
+2. Menurut saya, penggunaan `DashMap` (atau HashMap secara umum) memang diperlukan dan lebih tepat dibandingkan `Vec` dalam kasus ini. Karena `id` pada Program dan `url` pada Subscriber harus unique, kita perlu bisa melakukan pengecekan duplikasi secara efisien. Kalau pakai `Vec`, setiap kali mau cek apakah suatu id/url sudah ada, kita harus iterasi seluruh list yang kompleksitasnya O(n). Sedangkan kalau pakai `DashMap`, lookup-nya O(1) karena berbasis hash. Selain itu, operasi `remove` juga lebih efisien di HashMap. Jadi penggunaan `DashMap` di sini sudah tepat.
+
+3. `DashMap` dan Singleton pattern sebenarnya menyelesaikan masalah yang berbeda. Singleton pattern memastikan bahwa hanya ada satu instance dari suatu objek — dan memang `lazy_static` yang kita gunakan sudah mengimplementasikan Singleton pattern untuk variabel `SUBSCRIBERS`. Namun, Singleton saja tidak cukup karena kita juga butuh thread safety saat mengakses data di dalamnya. Di Rust, compiler sangat ketat soal thread safety, jadi kita tidak bisa sembarang pakai `HashMap` biasa di dalam `lazy_static` karena `HashMap` tidak thread-safe. `DashMap` menyediakan concurrent HashMap yang aman diakses dari banyak thread tanpa perlu manual locking. Jadi kita tetap butuh `DashMap` — Singleton pattern saja tidak menyelesaikan masalah thread safety.
+
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
