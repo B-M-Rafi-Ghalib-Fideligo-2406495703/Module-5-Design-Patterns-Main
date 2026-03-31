@@ -93,3 +93,13 @@ This is the place for you to write reflections:
 3. Ya, saya telah menggunakannya. Postman sangat membantu agar kita dapat mensimulasikan aksi *client* dalam menguji endpoint REST API secara langsung (mengirim HTTP Request GET/POST/PUT/DELETE) tanpa harus repot mendevelop aplikasi *frontend* terlebih dahulu. Fitur Postman yang terasa sangat berguna untuk *Group Project* nantinya adalah **Postman Collections** (untuk mengelompokkan dokumentasi API kita agar bisa di-share ke tim), **Environments** (untuk memisahkan *base url* saat testing di local vs deployment staging), dan **Automated Testing Scripts** yang bisa dieksekusi setiap ada *request*.
 
 #### Reflection Publisher-3
+
+1. Di tutorial ini, kita menggunakan Push model. Publisher (NotificationService) secara langsung mengirimkan (push) data (berupa payload Notification) ke subscriber melalui request HTTP POST setiap kali ada event yang terjadi (seperti create, delete, atau promosi produk).
+
+2. Jika kita menggunakan Pull model:
+
+    - **Kelebihan**: Subscriber tidak akan kewalahan menerima terlalu banyak notifikasi sekaligus karena mereka bisa menarik (pull) data kapan pun mereka siap. Ini jauh lebih aman untuk menjaga beban (load) di sisi subscriber.
+
+    - **Kekurangan**: Notifikasinya menjadi tidak real-time. Subscriber harus terus-menerus melakukan polling (bertanya berkali-kali) ke server untuk mengecek apakah ada update baru. Hal ini sangat membuang-buang sumber daya jaringan dan komputasi, terutama ketika sedang tidak ada data baru sama sekali.
+
+3. Jika kita tidak menggunakan multi-threading (thread::spawn), program akan mengirimkan notifikasi secara berurutan (satu per satu / synchronous). Jika jumlah subscriber-nya sangat banyak atau ada URL subscriber yang lambat merespons (misal karena server mereka down), proses ini akan memblokir thread utama. Akibatnya, admin/pemilik toko yang baru saja menekan tombol "create" atau "publish" harus menunggu sangat lama loading-nya hanya untuk mendapatkan respons success dari API kita.
