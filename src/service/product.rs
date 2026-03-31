@@ -42,4 +42,5 @@ impl ProductService {
 
         return Ok(Json::from(product));
     }
+    
 }
