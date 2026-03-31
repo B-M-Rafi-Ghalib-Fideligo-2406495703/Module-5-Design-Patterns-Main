@@ -1,7 +1,7 @@
 use rocket::serde::{Deserialize, Serialize};
-use rocket::log;
 use rocket::serde::json::to_string;
 use rocket::tokio;
+use rocket::log;
 use bambangshop::REQWEST_CLIENT;
 use crate::model::notification::Notification;
 
@@ -20,6 +20,7 @@ impl Subscriber {
             .header("Content-Type", "JSON")
             .body(to_string(&payload).unwrap())
             .send().await.ok();
+        
         log::warn!("Sent {} notification of: [{}] {}, to: {}",
             payload.status, payload.product_type, payload.product_title, self.url);
     }
